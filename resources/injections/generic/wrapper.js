@@ -52,8 +52,10 @@ app.requestSingleInstanceLock = function(...args) {
 // ================================================================
 // Claude refuses to start when a debugging switch is on the command line, unless its
 // E2E token check passes. The launcher adds a marker flag next to the switches it adds,
-// so only a launch from the launcher gets through; the same switches without it are
-// still refused, as in the official app.
+// which lets them through; the same switches without it are still refused, as in the
+// official app. The marker isn't a security boundary: any program running as the user
+// can pass it too, whatever the launcher's settings say. That's accepted (#77), as such
+// a program could also edit those settings, or go after the user's data directly.
 // - --webext-dev-mode (advanced debug mode): the patched token checks (patchDevModeGate
 //   in patcher.go) pass, which also lets the debugging switches through and turns on
 //   Claude's test features. version.dll turns on the --inspect fuse for it too.

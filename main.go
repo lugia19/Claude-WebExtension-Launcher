@@ -441,7 +441,7 @@ func clearCaches(instance string) {
 func launchClaude(instance string, debug bool) error {
 	claudePath := claudeExecutablePath()
 	args := []string{"--instance=" + instance}
-	// The --webext-* markers tell wrapper.js these came from us (see its comments).
+	// The --webext-* markers make wrapper.js let these through (see its comments).
 	opts := utils.LoadSettings().InstanceOptions[launchOptionsKey(instance)]
 	if opts.RemoteDebugging {
 		args = append(args, "--webext-remote-debugging", fmt.Sprintf("--remote-debugging-port=%d", opts.Port()))
